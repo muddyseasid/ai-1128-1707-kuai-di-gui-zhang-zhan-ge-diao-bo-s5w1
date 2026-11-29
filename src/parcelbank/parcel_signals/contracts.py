@@ -35,3 +35,11 @@ class CompartmentScanFeatureReference:
     compartment_scan_scales: tuple[Scale, ...]
     support: dict[str, int]
     names: tuple[str, ...]
+    # Positions in ``SIGNALS`` that this reference encodes.  The rain-free
+    # variant drops index 2 (``rain_mm``) everywhere: scale fitting, missing
+    # flags, derived indicators and one-hot cohorts stay aligned.
+    signal_indices: tuple[int, ...] = (0, 1, 2)
+
+    @property
+    def rain_included(self) -> bool:
+        return any(signal_index == 2 for signal_index in self.signal_indices)

@@ -24,12 +24,15 @@ def replay_spillover_sheet(slot_occupancy_fit, compartment_check_holdout):
                      slot_occupancy_calibration_bins(all_pairs), acceptable, reason, slot_occupancy_metric_name())
 
 
-def review_slot_occupancy(compartment_scan, slot_occupancy, compartment_check_report):
+def review_slot_occupancy(compartment_scan, slot_occupancy, compartment_check_report, force_manual_reason=None):
     evidence = slot_occupancy.feature_evidence
     group = compartment_check_report.groups.get(compartment_scan.pickup_class)
     reason = None
     requires_review = False
-    if not evidence.slot_occupancy_known_group or evidence.slot_occupancy_group_support < MIN_GROUP:
+    if force_manual_reason is not None:
+        # 断报条件下该柜未通过回验: 当班不得自动调拨, 转人工。
+        reason, requires_review = force_manual_reason, True
+    elif not evidence.slot_occupancy_known_group or evidence.slot_occupancy_group_support < MIN_GROUP:
         reason, requires_review = 'unknown_or_sparse_cohort', True
     elif len(evidence.missing) >= 2:
         reason, requires_review = 'insufficient_readings', True

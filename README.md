@@ -22,6 +22,7 @@ docker compose exec -T app pytest -q
 | `GET /api/plan?budget=0` | 零额度演练，留置保留，合规单转候补 |
 | `GET /api/tickets/{key}` | 业务读数、点时版本、模型估值和退回原因 |
 | `GET /api/model/backcheck` | 留出窗与历史中位数或正例率基线对照 |
+| `GET /api/model/rain-outage` | 雨量断报柜区、逐柜选用口径与回验依据 |
 | `GET /api/plan.csv` | 导出全量去向 |
 | `POST /api/releases` | 提交 `budget`、`document`、`expected_version`、`operator` 签发 |
 | `GET /api/releases/{version}` | 固定版本的完整计划 |

@@ -14,6 +14,7 @@
 | M6 | 工位和容量分派 | transfer_cells | `src/parcelbank/transfer_cells/service.py` `src/parcelbank/transfer_cells/contracts.py` | `tests/test_transfer_cells.py` |
 | M7 | 渠道会计和历史效果回放 | locker_balance | `src/parcelbank/locker_balance/service.py` `src/parcelbank/locker_balance/contracts.py` | `tests/test_locker_balance.py` |
 | M8 | 签发事务、重试与归档 | parcel_handoff | `src/parcelbank/parcel_handoff/service.py` `src/parcelbank/parcel_handoff/contracts.py` | `tests/test_parcel_handoff.py` |
+| M9 | 雨量断报口径与逐柜回验 | rain_outage | `src/parcelbank/rain_outage/service.py` | `tests/test_rain_outage.py` |
 
 ## 边界复核
 
@@ -31,3 +32,8 @@
 | TRAP-19 | 裁决顺序随输入排序变化 | `src/parcelbank/transfer_cells/service.py` | `tests/test_transfer_cells.py::test_trap_19_priority_is_order_independent` |
 | TRAP-23 | 隔离窗边界被重复归档 | `src/parcelbank/receipt_cutoffs/service.py` | `tests/test_receipt_cutoffs.py::test_trap_23_embargo_membership_is_half_open` |
 | TRAP-26 | 旧版本覆盖签发 | `src/parcelbank/parcel_handoff/service.py` | `tests/test_parcel_handoff.py::test_trap_26_stale_version_preserves_signed_document` |
+| TRAP-61 | 训练与线上估值特征不一致 | `src/parcelbank/rain_outage/service.py` | `tests/test_rain_outage.py::test_rain_free_caliber_trains_and_scores_with_the_same_feature_set` |
+| TRAP-62 | 全班弃用雨量丢掉暴雨信号 | `src/parcelbank/rain_outage/service.py` | `tests/test_rain_outage.py::test_system_keeps_rain_for_normal_lockers_and_drops_it_only_where_unavailable` |
+| TRAP-63 | 晚到雨量改写当班估值 | `src/parcelbank/receipt_cutoffs/service.py` | `tests/test_rain_outage.py::test_late_rain_revision_does_not_change_the_signed_shift_estimate` |
+| TRAP-64 | 断报未回验柜仍占自动额度 | `src/parcelbank/rain_outage/service.py` | `tests/test_rain_outage.py::test_manual_area_holds_without_spending_budget` |
+| TRAP-65 | 已签发调拨单丢失原估值口径 | `src/parcelbank/workflow.py` | `tests/test_rain_outage.py::test_signed_document_keeps_the_caliber_used_at_signing` |

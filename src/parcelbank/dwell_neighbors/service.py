@@ -17,11 +17,12 @@ def historical_reference(pickup_confirmation_outcomes):
     return fmean(usable)
 
 
-def fit(compartment_scan_history):
+def fit(compartment_scan_history, signal_indices=(0, 1, 2)):
     pairs = tuple(compartment_scan_history)
     if len(pairs) < 24:
         raise ValueError('insufficient_fit_history')
-    compartment_scan_reference = fit_compartment_scan_reference(pair.compartment_scan for pair in pairs)
+    signal_indices = tuple(signal_indices)
+    compartment_scan_reference = fit_compartment_scan_reference((pair.compartment_scan for pair in pairs), signal_indices)
     pickup_confirmation_outcomes = [pair.target for pair in pairs]
     if CLASSIFIER and len(set(pickup_confirmation_outcomes)) < 2:
         raise ValueError('single_class_history')
@@ -48,12 +49,14 @@ def estimate_compartment_scan(slot_occupancy_fit, compartment_scan, attribution=
     actual = encode_compartment_scan(slot_occupancy_fit.compartment_scan_reference, compartment_scan)
     variants = [actual.vector]
     if attribution:
-        for index, scale in enumerate(slot_occupancy_fit.compartment_scan_reference.compartment_scan_scales):
-            variants.append(encode_compartment_scan(slot_occupancy_fit.compartment_scan_reference, compartment_scan, (index, scale.center)).vector)
+        for signal_index, scale in zip(slot_occupancy_fit.compartment_scan_reference.signal_indices,
+                                       slot_occupancy_fit.compartment_scan_reference.compartment_scan_scales, strict=True):
+            variants.append(encode_compartment_scan(slot_occupancy_fit.compartment_scan_reference, compartment_scan, (signal_index, scale.center)).vector)
     predicted, *counterfactual = bulk(slot_occupancy_fit, variants)
     if not isfinite(predicted):
         raise ValueError('nonfinite_prediction')
-    differences = [(signal[1], predicted - result) for signal, result in zip(SIGNALS, counterfactual)]
+    differences = [(SIGNALS[signal_index][1], predicted - result)
+                   for signal_index, result in zip(slot_occupancy_fit.compartment_scan_reference.signal_indices, counterfactual)]
     ordered = tuple(sorted(differences, key=lambda item: (-abs(item[1]), item[0])))
     return SlotOccupancy(compartment_scan.key, predicted, slot_occupancy_fit.baseline_for(compartment_scan.pickup_class), actual, ordered)
 

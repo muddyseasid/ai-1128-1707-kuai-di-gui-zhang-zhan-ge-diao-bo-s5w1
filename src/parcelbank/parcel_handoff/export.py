@@ -3,6 +3,8 @@ import io
 import json
 from hashlib import sha256
 
+CALIBER_LABELS = {'with_rain': '用雨量', 'rain_free': '弃用雨量', 'manual': '转人工'}
+
 
 def canonical(document):
     return json.dumps(document, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
@@ -22,14 +24,15 @@ def export_spillover_sheet_csv(spillover_sheet):
     sheet = io.StringIO(newline='')
     dispatch_csv = csv.writer(sheet)
     dispatch_csv.writerow(['单据', '片区', '分类', '状态', '原因', '预计占用小时', '调拨请求量',
-                           '渠道用量', '留置条件', '大件格口', '换柜可回收格口'])
+                           '渠道用量', '留置条件', '大件格口', '估值口径', '雨量断报', '换柜可回收格口'])
     for work_order in spillover_sheet['rows']:
         evidence = work_order.get('operational_evidence', {})
         breakdown = evidence.get('quantities', {})
         measurements = ' / '.join(f'{name}={amount:g}' for name, amount in breakdown.items())
         row = (work_order['key'], work_order['area'], work_order['cohort'], work_order['status'], work_order['reason'],
                work_order['forecast'], work_order['demand'], '/'.join(map(str, work_order['costs'])), work_order['rule'],
-               work_order['costs'][1], measurements)
+               work_order['costs'][1], CALIBER_LABELS.get(work_order.get('caliber'), ''),
+               'yes' if work_order.get('rain_outage') else 'no', measurements)
         dispatch_csv.writerow(tuple(map(spreadsheet, row)))
     return '\ufeff' + sheet.getvalue()
 

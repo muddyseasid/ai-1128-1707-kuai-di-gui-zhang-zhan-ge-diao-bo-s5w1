@@ -8,12 +8,13 @@ def signed_perturbations(compartment_scan, compartment_scan_reference, fractions
     for fraction in fractions:
         if not isfinite(fraction) or not 0 < fraction <= .5:
             raise ValueError('invalid_perturbation_fraction')
-    for position, (signal, label, low, high) in enumerate(SIGNALS):
+    for position, scale in zip(compartment_scan_reference.signal_indices,
+                               compartment_scan_reference.compartment_scan_scales, strict=True):
+        signal, label, low, high = SIGNALS[position]
         raw = compartment_scan.values[position]
         if raw is None:
             yield label, None, (), ()
             continue
-        scale = compartment_scan_reference.compartment_scan_scales[position]
         probes = []
         values = []
         for fraction in fractions:

@@ -6,11 +6,12 @@ from .domain import spillover_sheet_eligibility, prioritize, spillover_sheet_pro
 from ..settings import COHORTS, MAX_AREA_SHARES
 
 
-def propose_spillover_sheet_line(compartment_scan, compartment_check, scan_revision_frozen_at, slot_occupancy_baseline=None):
+def propose_spillover_sheet_line(compartment_scan, compartment_check, scan_revision_frozen_at, slot_occupancy_baseline=None, manual_reason=None):
     remaining = (compartment_scan.swap_closes - scan_revision_frozen_at).total_seconds() / 3600
     spillover_sheet_resource_units, local_hold, rule, multiplier = spillover_sheet_eligibility(compartment_scan, remaining)
     spillover_sheet_protective_hold = ('custody_locked' if compartment_scan.customer_hold else 'missing_clearance' if not compartment_scan.dispatch_approved
-                       else 'missed_window' if remaining <= 0 else 'requires_evidence' if compartment_check.requires_review
+                       else 'missed_window' if remaining <= 0 else manual_reason if manual_reason
+                       else 'requires_evidence' if compartment_check.requires_review
                        else local_hold)
     effect = compartment_check.action_risk if slot_occupancy_baseline is None else slot_occupancy_baseline
     spillover_sheet_priority = prioritize(compartment_scan, remaining, spillover_sheet_resource_units, effect, multiplier)

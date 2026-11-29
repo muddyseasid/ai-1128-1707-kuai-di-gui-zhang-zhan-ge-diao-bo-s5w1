@@ -7,8 +7,10 @@ const reasons = {
   requires_evidence:'读数待补查', budget_exhausted:'额度已满', area_limit:'片区额度已满', cohort_limit:'分类额度已满',
   unknown_or_sparse_cohort:'分类样本不足', insufficient_readings:'关键读数缺失', outlying_signals:'多项读数超出历史范围',
   local_baseline_better:'该类使用历史基线', baseline_better:'使用历史基线', holdout_too_small:'回验样本不足',
+  rain_outage_unverified:'雨量断报柜未通过回验，转人工', rain_caliber_kept_global_review:'雨量口径待全班复核',
 };
 const getReason = value => reasons[value] || (value?.startsWith('channel_exhausted') ? '专用渠道用满' : '按单据保护规则留置');
+const caliberNames = {with_rain: '带雨量口径', rain_free: '无雨量口径', manual: '转人工'};
 const format = n => typeof n === 'number' ? new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2}).format(n) : '—';
 let preview, picked, requestCount = 0, detailCount = 0;
 
@@ -78,6 +80,7 @@ async function select(key){
     pair(details, preview.target, `${format(ticket.forecast)} (${format(ticket.lower)}–${format(ticket.upper)})`);
     pair(details, '距截止', `${format(ticket.remaining_hours)} 小时`);
     pair(details, '单据修订', `R${data.evidence.revision}`);
+    if(data.caliber) pair(details, '估值口径', caliberNames[data.caliber] + (data.rain_outage ? ' · 雨量断报柜' : ''));
     if(data.review.fallback) pair(details, '预测依据', getReason(data.review.fallback));
     for(const [label,value] of Object.entries(data.measurements)) pair(details, label, format(value));
     for(const item of data.indicators) pair(details, item.label, `${format(item.value)}${item.uses_imputation ? ' · 含补值' : ''}`);

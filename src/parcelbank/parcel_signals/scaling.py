@@ -28,11 +28,10 @@ def compartment_scan_scale_for(values, field):
     return Scale(mid, spread, compartment_scan_percentile(finite, 0.05), compartment_scan_percentile(finite, 0.95), len(finite))
 
 
-def fit_compartment_scan_scales(compartment_scans):
-    result = []
-    for i, field in enumerate(SIGNALS):
-        result.append(compartment_scan_scale_for((row.values[i] for row in compartment_scans), field))
-    return tuple(result)
+def fit_compartment_scan_scales(compartment_scans, signal_indices=(0, 1, 2)):
+    rows = tuple(compartment_scans)
+    return tuple(compartment_scan_scale_for((row.values[index] for row in rows), SIGNALS[index])
+                 for index in signal_indices)
 
 
 def compartment_scan_clip_scaled(normalized, high=5.0):

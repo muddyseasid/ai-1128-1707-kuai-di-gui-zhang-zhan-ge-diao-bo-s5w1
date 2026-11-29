@@ -122,8 +122,8 @@ def create_app(spillover_sheet_desk=None, locker_transfer_log=None):
     @app.get('/api/plan/unmet')
     def unmet_review():
         from .transfer_cells.service import spillover_sheet_unmet
-        from .transfer_cells.service import prepare_spillover_sheet, propose_spillover_sheet_line
-        candidates = [propose_spillover_sheet_line(row, spillover_sheet_desk.forecasts[key], spillover_sheet_desk.scan_revision_window.scan_revision_frozen_at) for key, row in spillover_sheet_desk.active_compartment_scans.items()]
+        from .transfer_cells.service import prepare_spillover_sheet
+        candidates = spillover_sheet_desk.spillover_sheet_candidates()
         return {'rows': spillover_sheet_unmet(candidates, prepare_spillover_sheet(candidates, spillover_sheet_desk.spillover_sheet_capacity(DEFAULT_BUDGET)))}
 
     @app.get('/api/budget-curve')
@@ -165,6 +165,10 @@ def create_app(spillover_sheet_desk=None, locker_transfer_log=None):
     @app.get('/api/model/backcheck')
     def validation():
         return spillover_sheet_desk.compartment_check_report.serialize()
+
+    @app.get('/api/model/rain-outage')
+    def rain_outage():
+        return spillover_sheet_desk.rain_outage_report()
 
     @app.get('/api/plan.csv')
     def csv_plan(budget: int = Query(DEFAULT_BUDGET, ge=0, le=150)):

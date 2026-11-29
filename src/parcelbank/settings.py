@@ -23,3 +23,9 @@ EMBARGO_HOURS = 48
 VALIDATION_START = datetime.fromisoformat('2026-09-16T00:00:00+00:00')
 EVALUATION_END = datetime.fromisoformat('2026-10-10T00:00:00+00:00')
 FREEZE = datetime.fromisoformat('2026-10-15T12:00:00+00:00')
+# 雨量断报：签发窗口内整片小区雨量读数不可用。断报期间柜口要么继续用雨量模型，
+# 要么退回无雨量口径；是否弃用按小格/片区回验决定，不按全班一刀切。
+RAIN_OUTAGE_HOLDOUT_MIN = 6
+RAIN_OUTAGE_WORSE_RATIO = 1.25
+RAIN_FREE_SIGNAL_INDICES = (0, 1)
+RAIN_SIGNAL_INDEX = 2
