@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快递柜长占格调拨</title><link rel="stylesheet" href="/assets/boards.css"><link rel="stylesheet" href="/assets/drawing.css"><link rel="stylesheet" href="/assets/cards.css"><link rel="stylesheet" href="/assets/flows.css"><link rel="stylesheet" href="/assets/ledger.css"><link rel="stylesheet" href="/assets/states.css">
+<script type="module" src="/assets/workbench.js"></script></head>
+<body><main class="shell"><nav class="nav" aria-label="工作区"><span class="brand">末端调拨桌</span><a href="#chart">业务分布</a><a href="#queue">移柜申请</a><a href="#evidence-section">签发记录</a><span class="nav-note">末端投递站长</span></nav>
+<header class="mast"><p class="desk">末端投递站长 / K 近邻回归</p><h1>快递柜长占格调拨</h1></header>
+<section class="tools" aria-label="计划设置">
+      <form id="plan-form"><label for="budget">调拨额度</label><input id="budget" name="budget" type="number" min="0" max="150" value="15" required>
+        <button class="primary" id="recalc" type="submit">重算方案</button><a id="csv" href="/api/plan.csv" download>导出清单</a></form>
+      <p id="message" role="status">正在载入…</p></section>
+<dl class="kpis" aria-label="计划摘要"><div class="kpi"><dt>已安排</dt><dd id="scheduled">—</dd></div><div class="kpi"><dt>候补</dt><dd id="queued">—</dd></div><div class="kpi"><dt>留置</dt><dd id="held">—</dd></div><div class="kpi"><dt>额度使用</dt><dd id="spent">—</dd></div></dl>
+<section class="panel list-panel" id="queue" aria-labelledby="queue-heading">
+      <div class="panel-head"><h2 id="queue-heading">移柜申请</h2><span id="shown"></span>
+        <select id="filter" aria-label="按去向筛选"><option value="all">全部去向</option><option value="scheduled">已安排</option><option value="queued">候补</option><option value="held">留置</option></select></div>
+      <div class="list-scroll"><ul id="list"></ul></div></section>
+<section class="panel plot-panel" id="chart" aria-labelledby="plot-heading">
+      <div class="panel-head"><h2 id="plot-heading">占用时长对照</h2><small>点击单据查看依据</small></div>
+      <div id="plot"></div></section>
+<section class="panel detail-panel" aria-labelledby="detail-heading"><div class="panel-head">
+      <h2 id="detail-heading">柜口与包裹信息</h2><strong id="detail-key"></strong></div><div class="details" id="detail"></div></section>
+<section class="panel evidence-panel" id="evidence-section" aria-labelledby="evidence-heading">
+      <div class="panel-head"><h2 id="evidence-heading">候补和格口余量</h2></div><div class="details" id="evidence"></div>
+      <form id="signature"><label><span>签发人</span> <input id="operator" maxlength="40" required autocomplete="name"></label>
+        <button class="primary" id="publish" type="submit" disabled>登记签发</button></form><output id="issued" aria-live="polite"></output></section>
+<footer class="footer"><span id="version"></span><span>模拟业务单据</span></footer></main></body></html>

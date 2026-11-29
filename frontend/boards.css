@@ -1,0 +1,22 @@
+.shell {
+  display: grid;
+  grid-template-columns: minmax(220px,.82fr) minmax(0,.62fr) minmax(0,.62fr) minmax(255px,.86fr);
+  grid-template-areas: 'nav nav nav nav' 'mast mast tools tools' 'metrics metrics metrics metrics' 'queue plot plot detail' 'queue proof proof detail' 'foot foot foot foot';
+  grid-auto-rows: min-content;
+  gap: 15px;
+  padding: clamp(18px,2.8vw,42px);
+  max-width: 1720px;
+  margin-inline: auto;
+}
+
+
+.comparison { display: grid; grid-template-columns: 53px minmax(45px,1fr) 37px; gap: 8px; align-items: center; margin-bottom: 6px; }
+.compare-track { height: 26px; background: #f3e1d8; position: relative; border-radius: 6px; overflow: hidden; }
+.compare-track span { position: absolute; left: 0; height: 10px; display: block; }
+.edge-low { top: 2px; background: #c88b7d; }
+.edge-high { bottom: 2px; background: #9d4335; }
+.nav { display: flex; align-items: center; padding: 10px 2px; gap: 25px; border-bottom: 1px solid var(--line); }
+.nav-note { margin-left: auto; }
+.kpi { background: var(--surface); border-radius: 12px; }
+.mast { padding-block: 11px; }
+.tools { align-self: center; justify-self: end; }

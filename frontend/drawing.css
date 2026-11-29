@@ -1,0 +1,32 @@
+:root {
+  --bg: #f5e8e1;
+  --surface: #fff7f2;
+  --ink: #3f2a2a;
+  --muted: #735652;
+  --accent: #a44336;
+  --on-accent: #fff5f0;
+  --good: #24735b;
+  --warn: #a54438;
+  --line: #dec4b9;
+  --wash: #f3ded5;
+  --on-good: #fffaf7;
+  --radius: 14px;
+  --font-body: "PingFang SC";
+  --font-head: Georgia;
+  --h1: 52px;
+  --h2: 19px;
+  --heading-weight: 820;
+  --metric-ink: #a44336;
+  --pad: 17px;
+  --metric-size: 31px;
+  --queue-height: 320px;
+}
+
+.nav-note { color: var(--muted); }
+.mast { grid-area: mast; }
+.nav { grid-area: nav; }
+.footer { display: flex; justify-content: space-between; color: var(--muted); border-top: 1px dashed #c19688; padding-block: 10px; font-size: 13px; }
+.mast .desk { margin: 0 0 7px; color: var(--muted); font-size: 13px; font-weight: 720; text-transform: none; letter-spacing: 0.017em; }
+h1 { margin: 0; font-family: var(--font-head), var(--font-body), sans-serif; font-size: clamp(30px,4.6vw,var(--h1)); line-height: 1.12; font-weight: var(--heading-weight); }
+h2 { margin: 0; font-family: var(--font-head), var(--font-body), sans-serif; font-size: var(--h2); }
+.footer { display: flex; justify-content: space-between; color: var(--muted); border-top: 1px solid var(--line); padding-block: 12px; font-size: 12px; }
